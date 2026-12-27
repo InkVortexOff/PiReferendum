@@ -1,0 +1,45 @@
+name: PiReferendum
+version: 2.3.0
+main: pi6.f1xal.ru.PiReferendum
+api-version: '26.2'
+author: f1xal
+depend:
+  - PiLib
+
+commands:
+  referendum:
+    description: Elections plugin
+    usage: /referendum
+    aliases:
+      - vote
+      - elections
+      - pireferendum
+
+permissions:
+  pireferendum.*:
+    default: op
+    children:
+      pireferendum.start: true
+      pireferendum.menu: true
+      pireferendum.time: true
+      pireferendum.info: true
+      pireferendum.stop: true
+      pireferendum.end: true
+      pireferendum.reload: true
+      pireferendum.history: true
+  pireferendum.start:
+    default: op
+  pireferendum.menu:
+    default: true
+  pireferendum.time:
+    default: true
+  pireferendum.info:
+    default: true
+  pireferendum.stop:
+    default: op
+  pireferendum.end:
+    default: op
+  pireferendum.reload:
+    default: op
+  pireferendum.history:
+    default: true

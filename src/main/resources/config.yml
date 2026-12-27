@@ -1,0 +1,147 @@
+# Режим меню голосования:
+#   dialog-api - нативный диалог Minecraft (Paper 1.21.7+, по умолчанию)
+#   chest-gui  - старый инвентарь с 54 слотами
+menu-mode: "dialog-api"
+
+# Защита от мультиаккаунтов: с одного IP можно проголосовать только один раз
+anti-alt: true
+
+# Сколько последних выборов держать в истории (/referendum history)
+history-size: 15
+
+dialog:
+  title: "&6&lВЫБОРЫ"
+  candidate-name: "&a%candidate%"
+  candidate-label: "&eВыберите кандидата:"
+  body:
+    - "&7Выберите кандидата и нажмите &aГолосовать&7."
+    - "&7Кандидатов: &f%count%"
+    - "&7До конца: &f%time%"
+    - "&7Всего голосов: &f%total%"
+  confirm-name: "&aГолосовать"
+  confirm-tooltip: "&7Подтвердить голос за выбранного кандидата"
+  cancel-name: "&cОтмена"
+  cancel-tooltip: "&7Закрыть без голоса"
+  input-width: 280
+  can-close-with-escape: true
+  # Строка в диалоге, показывающая текущий голос игрока (если уже голосовал)
+  current-vote-line: "&7Ваш текущий голос: &f%currentvote%"
+  # Градиентный заголовок диалога
+  gradient-title: true
+  gradient-title-text: "ВЫБОРЫ"
+  gradient-from: "#FFE57F"
+  gradient-to: "#FF8F00"
+
+# Боссбар с реальным отсчётом времени до конца выборов
+bossbar:
+  enabled: true
+  color: "PURPLE"
+  style: "SOLID"
+  title: "&6&lВЫБОРЫ &7| До конца: &f%time%"
+
+menu-title: "&6&lВЫБОРЫ"
+
+sounds:
+  open-menu: "BLOCK_NOTE_BLOCK_PLING"
+  vote: "ENTITY_PLAYER_LEVELUP"
+  start: "BLOCK_NOTE_BLOCK_PLING"
+  end: "UI_TOAST_CHALLENGE_COMPLETE"
+  stop: "ENTITY_VILLAGER_NO"
+  error: "ENTITY_VILLAGER_NO"
+  page: "UI_BUTTON_CLICK"
+  vote-change: "ENTITY_PLAYER_LEVELUP"
+
+titles:
+  vote: "&aСпасибо что проголосовали!"
+  vote-subtitle: "&7Ваш голос за &f%candidate%"
+  vote-changed: "&eГолос изменён!"
+  vote-changed-subtitle: "&7Теперь вы голосуете за &f%candidate%"
+  start: "&e&lВЫБОРЫ"
+  start-subtitle: "&aГолосуй: /referendum menu"
+  winner: "&a%winner% победил!"
+  winner-subtitle: "&7Голосов: &f%votes%"
+  tie: "&eНичья!"
+  tie-subtitle: "&f%winners%"
+  no-votes: "&eВыборы завершены!"
+  no-votes-subtitle: "&cПобедителя нет"
+  end: "&eВыборы завершены!"
+  end-subtitle: "&7Итоги в чате"
+  stopped: "&cВыборы отменены"
+  stopped-subtitle: "&7Голосование остановлено"
+
+broadcast:
+  start:
+    - "&6&m-----------------&r &e&lВЫБОРЫ &6&m-----------------"
+    - "&aНачались выборы!"
+    - "&7Запустил: &f%starter%"
+    - "&7Время: &f%minutes% мин."
+    - "&7Кандидаты: &f%candidates%"
+    - "&aГолосование: &e/referendum menu"
+    - "&6&m------------------------------------------"
+  start-button: "&a[&lПРОГОЛОСОВАТЬ&a]"
+  results-header:
+    - "&6&m-----------------&r &e&lИТОГИ ВЫБОРОВ &6&m-----------------"
+  result-line: "&e%candidate% &7- &a%votes%"
+  results-total: "&7Всего голосов: &f%total%"
+  results-footer: "&6&m------------------------------------------------"
+  winner: "&aПобедил: &e%winner% &aс количеством голосов: &e%votes%"
+  tie: "&eНичья! Победители: &f%winners%"
+  no-votes: "&cНикто не проголосовал. Победителя нет."
+  stopped: "&cВыборы отменены."
+  ended: "&aВыборы завершены досрочно."
+
+messages:
+  player-only: "&cТолько игрок может использовать эту команду."
+  no-permission: "&cУ вас нет прав."
+  usage: "&eИспользование: &a/referendum start <минуты> <ник1> <ник2> ..."
+  already-active: "&cВыборы уже идут."
+  no-active: "&cВыборы сейчас не идут."
+  invalid-time: "&cВремя должно быть числом больше 0."
+  invalid-candidate: "&cНедопустимый ник: &f%candidate%"
+  duplicate-candidate: "&cКандидат уже добавлен: &f%candidate%"
+  not-enough-candidates: "&cНужно минимум 2 кандидата."
+  already-voted: "&cВы уже проголосовали."
+  same-vote: "&cВы уже голосуете за &f%candidate%&c."
+  ip-already-voted: "&cС этого IP уже голосовали."
+  vote-success: "&aВы успешно проголосовали за &e%candidate%&a."
+  vote-changed: "&eВы изменили голос на &f%candidate%&e."
+  history-empty: "&cИстория выборов пуста."
+  history-header: "&6&m----------&r &e&lИСТОРИЯ ВЫБОРОВ &6&m----------"
+  history-line: "&7%number%. &f%date% &7| &aПобедитель: &f%result% &7| &e%total% &7голосов"
+  history-cancelled: "&7%number%. &f%date% &7| &cОТМЕНЕНЫ"
+  time-active: "&aДо конца выборов: &f%time%"
+  info-header: "&e&lИнформация о выборах"
+  info-active: "&aСтатус: &7идут"
+  info-not-active: "&cСтатус: &7не идут"
+  info-time: "&aОсталось: &f%time%"
+  info-total: "&aВсего голосов: &f%total%"
+  info-candidate: "&e%candidate% &7- &a%votes%"
+  reloaded: "&aКонфиг перезагружен."
+  stopped: "&cВыборы отменены."
+  ended: "&aВыборы завершены досрочно."
+  help:
+    - "&e/referendum start <минуты> <ник1> <ник2> ..."
+    - "&e/referendum menu"
+    - "&e/referendum time"
+    - "&e/referendum info"
+    - "&e/referendum stop"
+    - "&e/referendum end"
+    - "&e/referendum reload"
+    - "&e/referendum history"
+
+menu:
+  candidate-name: "&a%candidate%"
+  candidate-lore:
+    - "&7Нажмите, чтобы проголосовать"
+    - "&7Голосов: &e%votes%"
+  previous-name: "&aНазад"
+  previous-lore:
+    - "&7Предыдущая страница"
+  next-name: "&aВперёд"
+  next-lore:
+    - "&7Следующая страница"
+  info-name: "&eИнформация"
+  info-lore:
+    - "&7До конца: &f%time%"
+    - "&7Всего голосов: &f%total%"
+    - "&7Страница: &f%page%/%pages%"
